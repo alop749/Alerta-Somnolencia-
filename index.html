@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerta de Somnolencia | IA Guardián</title>
+    <meta name="description" content="Aplicación de detección de somnolencia en tiempo real usando inteligencia artificial y Visión por Computadora.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>IA Guardián</h1>
+            <p class="subtitle">Detector de Somnolencia</p>
+        </header>
+
+        <main>
+            <div class="video-section">
+                <div id="webcam-container">
+                    <div class="camera-placeholder">
+                        <span class="icon">📷</span>
+                        <p>Inicia la cámara para comenzar</p>
+                    </div>
+                </div>
+                <div id="status-badge" class="status-neutral">
+                    <span id="status-icon">⚪</span>
+                    <span id="status-text">Esperando inicio...</span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="start-btn" class="btn-primary">Iniciar Detección</button>
+                <div class="threshold-control">
+                    <label for="threshold">Umbral de Alerta: <span id="threshold-val">0.80</span></label>
+                    <input type="range" id="threshold" min="0.5" max="0.99" step="0.01" value="0.80">
+                </div>
+            </div>
+
+            <div class="probability-container" id="label-container">
+                <!-- Las barras de probabilidad se generarán aquí -->
+            </div>
+        </main>
+
+        <footer>
+            <p>Tecnología basada en TensorFlow.js & Teachable Machine</p>
+        </footer>
+    </div>
+
+    <!-- Scripts de TensorFlow y Teachable Machine -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
